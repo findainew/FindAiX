@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: find-ai
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: GOOGLE_CLOUD_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        value: https://find-ai.onrender.com
